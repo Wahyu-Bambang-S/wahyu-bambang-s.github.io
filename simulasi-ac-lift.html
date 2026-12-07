@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Simulasi 3D: Analisa AC Lift MHI-09S | Wahyu Bambang S.</title>
+  <style>
+    :root {
+      --bg-main: #061018;
+      --bg-card: #0c1b29;
+      --bg-card-soft: #102436;
+      --border-emerald: rgba(16, 185, 129, 0.25);
+      --emerald: #10b981;
+      --emerald-light: #34d399;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --cold: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 15% 15%, #0c2638 0%, var(--bg-main) 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    /* NAVBAR PORTAL (SELARAS DENGAN WAHYU-BAMBANG-S.GITHUB.IO) */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(6, 16, 24, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-emerald);
+      padding: 14px 24px;
+    }
+
+    .nav-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      color: #04130d;
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-text h1 {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 11.5px;
+      color: var(--emerald-light);
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--emerald-light);
+    }
+
+    .btn-back {
+      background: var(--emerald);
+      color: #04130d !important;
+      font-weight: 700 !important;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .btn-back:hover {
+      background: var(--emerald-light);
+      transform: translateY(-1px);
+    }
+
+    /* MAIN LAYOUT */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    .hero-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid var(--border-emerald);
+      color: var(--emerald-light);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    .hero-banner h2 {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .hero-banner h2 span {
+      color: var(--emerald-light);
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      margin-top: 6px;
+    }
+
+    .sys-id {
+      font-family: monospace;
+      font-size: 12px;
+      color: #64748b;
+      background: rgba(15, 23, 42, 0.7);
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    /* GRID UTAMA */
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .grid-main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-emerald);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--emerald-light);
+    }
+
+    /* SCENARIO BUTTONS */
+    .scenario-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .scenario-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sc-btn {
+      background: var(--bg-card-soft);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .sc-btn:hover {
+      border-color: var(--emerald);
+    }
+
+    .sc-btn.active {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 1px var(--emerald);
+    }
+
+    .sc-btn .sc-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .sc-btn .sc-desc {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* CANVAS WRAPPER */
+    .canvas-box {
+      position: relative;
+      width: 100%;
+      height: 490px;
+      background: radial-gradient(circle at center, #0e2235 0%, #050d15 100%);
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      overflow: hidden;
+      cursor: grab;
+    }
+
+    .canvas-box:active {
+      cursor: grabbing;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .canvas-controls {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .ctrl-group {
+      display: flex;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .mini-btn {
+      background: rgba(6, 16, 24, 0.85);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #e2e8f0;
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      background: rgba(16, 185, 129, 0.25);
+    }
+
+    .hint-pill {
+      background: rgba(6, 16, 24, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #94a3b8;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 11px;
+    }
+
+    /* LEGEND STRIP */
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .leg-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    /* KPI METRICS */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card-soft);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .kpi-name {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 2px 0;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    /* STATUS ALERT BOX */
+    .status-banner {
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      border-left: 4px solid var(--warning);
+      background: rgba(245, 158, 11, 0.1);
+    }
+
+    .status-banner.danger {
+      border-left-color: var(--danger);
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .status-banner.normal {
+      border-left-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    /* REPORT SECTION */
+    .report-box {
+      margin-top: 20px;
+    }
+
+    .report-toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-emerald);
+      color: var(--emerald-light);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .action-btn:hover {
+      background: rgba(16, 185, 129, 0.2);
+    }
+
+    .action-btn.primary {
+      background: var(--emerald);
+      color: #04130d;
+      border-color: var(--emerald);
+    }
+
+    .report-editor {
+      width: 100%;
+      min-height: 230px;
+      margin-top: 12px;
+      background: #07131e;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      color: #e2e8f0;
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.65;
+      resize: vertical;
+    }
+
+    .report-editor:focus {
+      outline: none;
+      border-color: var(--emerald);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+      color: #64748b;
+      font-size: 12.5px;
+    }
+
+    footer strong {
+      color: var(--emerald-light);
+    }
+
+    @media print {
+      header, .canvas-controls, .report-toolbar, .scenario-bar {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #0f172a;
+      }
+      .card, .kpi-card {
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        box-shadow: none;
+      }
+      .report-editor {
+        background: #ffffff;
+        color: #0f172a;
+        border: 1px solid #94a3b8;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER SELARAS DENGAN WAHYU-BAMBANG-S.GITHUB.IO -->
+  <header>
+    <div class="nav-container">
+      <a href="https://wahyu-bambang-s.github.io/" class="brand">
+        <div class="brand-badge">BS</div>
+        <div class="brand-text">
+          <h1>WAHYU BAMBANG S.</h1>
+          <span>Electrical &amp; Building Automation Engineer</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="https://wahyu-bambang-s.github.io/#profil">Profil</a>
+        <a href="https://wahyu-bambang-s.github.io/#inovasi">Inovasi Alat</a>
+        <a href="https://wahyu-bambang-s.github.io/#simulasi" class="active">Lab Simulasi</a>
+        <a href="https://wahyu-bambang-s.github.io/" class="btn-back">&larr; Kembali ke Portofolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-banner">
+      <div>
+        <div class="pill-tag">
+          <span class="pill-dot"></span>
+          Lab Simulasi Termal &amp; HVAC Gedung
+        </div>
+        <h2>Analisa Aliran Udara 3D <span>AC Lift MHI-09S</span></h2>
+        <p class="hero-sub">
+          Visualisasi siklus udara tertutup (<em>Closed-Loop Flexible Duct</em>) antara unit AC atap sangkar (<em>Car Top</em>) dan kabin lift.
+        </p>
+      </div>
+      <div class="sys-id">ID_BAMS_SIM_AC01 &bull; R410A (0,36 kg)</div>
+    </div>
+
+    <div class="grid-main">
+      <!-- KOLOM KIRI: SIMULASI 3D -->
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">Simulasi 3D Interaktif &amp; Flexible Duct</span>
+          <span style="font-size:12px; color:#94a3b8;">Unit: MHI-09S (2600W / 1100W)</span>
+        </div>
+
+        <div class="scenario-bar">
+          <button class="sc-btn active" id="btn-actual" onclick="setScenario('actual')">
+            <span class="sc-label">1. Kondisi Aktual</span>
+            <span class="sc-desc">Supply 23,6&deg;C &bull; Kabin 29,3&deg;C</span>
+          </button>
+          <button class="sc-btn" id="btn-trip" onclick="setScenario('trip')">
+            <span class="sc-label">2. Kompresor Trip</span>
+            <span class="sc-desc">Water Switch / Overload</span>
+          </button>
+          <button class="sc-btn" id="btn-normal" onclick="setScenario('normal')">
+            <span class="sc-label">3. Target Normal</span>
+            <span class="sc-desc">Supply 14,0&deg;C &bull; Kabin 23,0&deg;C</span>
+          </button>
+        </div>
+
+        <div class="canvas-box" id="canvasBox">
+          <canvas id="simCanvas"></canvas>
+          <div class="canvas-controls">
+            <div class="ctrl-group">
+              <button class="mini-btn" onclick="toggleXray()" id="btnXray">Mode X-Ray: ON</button>
+              <button class="mini-btn" onclick="resetCamera()">Reset Sudut 3D</button>
+            </div>
+            <div class="hint-pill">Geser layar untuk memutar 3D &bull; Scroll untuk Zoom</div>
+          </div>
+        </div>
+
+        <div class="legend-row">
+          <div class="leg-item"><span class="dot" style="background:#38bdf8;"></span> Udara Supply AC (Dari Unit ke Kabin)</div>
+          <div class="leg-item"><span class="dot" style="background:#f59e0b;"></span> Sirkulasi Udara Kabin</div>
+          <div class="leg-item"><span class="dot" style="background:#ef4444;"></span> Udara Return Panas (Kembali ke Inlet AC)</div>
+        </div>
+      </section>
+
+      <!-- KOLOM KANAN: DATA SENSOR & PENJELASAN KEADAAN -->
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">Parameter Termal &amp; Diagnosa Sistem</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-name">Udara Supply AC</div>
+            <div class="kpi-val" id="valSupply" style="color:#38bdf8;">23,6&deg;C</div>
+            <div class="kpi-sub" id="subSupply">Keluar Flexible Duct Supply</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-name">Udara Kabin Lift</div>
+            <div class="kpi-val" id="valCabin" style="color:#f59e0b;">29,3&deg;C</div>
+            <div class="kpi-sub">Standar Kenyamanan: 22&ndash;24&deg;C</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-name">Udara Return (Inlet)</div>
+            <div class="kpi-val" id="valReturn" style="color:#ef4444;">29,5&deg;C</div>
+            <div class="kpi-sub">Terhisap ke Inlet Unit AC</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-name">Selisih Suhu (&Delta;T Evap)</div>
+            <div class="kpi-val" id="valDelta" style="color:#10b981;">5,9&deg;C</div>
+            <div class="kpi-sub" id="subDelta">Standar Normal: 8,0&ndash;12,0&deg;C</div>
+          </div>
+        </div>
+
+        <div class="status-banner" id="statusBanner">
+          <strong id="statusTitle">DIAGNOSA KONDISI AKTUAL (&Delta;T = 5,9&deg;C):</strong>
+          <p id="statusText" style="margin-top:4px; color:#e2e8f0;">
+            Udara balik dari kabin masuk ke inlet AC pada suhu <strong>29,5&deg;C</strong> dan didinginkan melalui koil evaporator menjadi <strong>23,6&deg;C</strong> (&Delta;T = 5,9&deg;C). Meskipun ada penurunan suhu, kapasitas pendinginan masih di bawah standar ideal (&Delta;T 8&ndash;12&deg;C) sehingga udara supply 23,6&deg;C langsung tercampur beban panas kabin dan suhu kabin bertahan di <strong>29,3&deg;C</strong>.
+          </p>
+        </div>
+
+        <div style="background:rgba(15,23,42,0.65); border:1px solid rgba(148,163,184,0.16); border-radius:10px; padding:12px; font-size:12.5px;">
+          <strong style="color:#34d399; display:block; margin-bottom:6px;">Cara Kerja Aliran Udara &amp; Akar Masalah:</strong>
+          <ul style="padding-left:18px; color:#cbd5e1; display:grid; gap:6px;">
+            <li><strong>Jalur Supply (Kiri):</strong> Blower mendorong udara dingin dari evaporator melewati <em>Flexible Duct Supply</em> menuju grille plafon kabin.</li>
+            <li><strong>Jalur Return (Kanan):</strong> Udara panas di dalam kabin (29,3&deg;C) ditambah panas lampu/penumpang terhisap naik melalui <em>Flexible Duct Return</em> (29,5&deg;C) kembali ke unit AC.</li>
+            <li><strong>Penyebab Kadang Dingin Kadang Tidak:</strong> Muatan freon R410A unit ini sangat kritis (<strong>0,36 kg</strong>) dan kondensat (hingga <strong>50 L/hari</strong>) diuapkan tanpa pipa buang. Jika bak penuh (<em>Water Full Switch</em>) atau kondensor panas di <em>hoistway</em>, kompresor akan <em>cut-off</em> otomatis.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- PANEL LAPORAN EKSEKUTIF YANG BISA DIEDIT UNTUK GM -->
+    <section class="card report-box">
+      <div class="card-header">
+        <div>
+          <span class="card-title">Catatan &amp; Laporan Teknis untuk General Manager (GM)</span>
+          <p style="font-size:12px; color:#94a3b8; margin-top:2px;">Anda dapat mengedit langsung isi laporan di bawah ini sebelum disalin ke WhatsApp/Email atau dicetak ke PDF.</p>
+        </div>
+        <div class="report-toolbar">
+          <button class="action-btn" onclick="copyReport()">Salin Teks Laporan</button>
+          <button class="action-btn primary" onclick="window.print()">Cetak / Simpan PDF</button>
+        </div>
+      </div>
+
+      <textarea id="gmReportText" class="report-editor">LAPORAN ANALISA PERFORMA AC LIFT (UNIT MHI-09S)
+Disusun oleh : Wahyu Bambang S. (Supervisor Engineering)
+Ditujukan ke : General Manager (GM)
+
+1. DATA PENGUKURAN AKTUAL DI LAPANGAN:
+- Suhu Udara Supply AC (Outlet Ducting) : 23,6 °C
+- Suhu Udara di Dalam Kabin Lift        : 29,3 °C
+- Suhu Udara Return (Inlet Unit AC)     : 29,5 °C
+- Selisih Pendinginan (Delta T Evap)    : 5,9 °C (Standar Normal: 8,0 - 12,0 °C)
+
+2. PENJELASAN KONDISI & CARA KERJA SISTEM:
+- Unit AC Lift MHI-09S (kapasitas 2.600 W / R410A 0,36 kg) bekerja dengan sistem sirkulasi tertutup menggunakan dua jalur flexible duct di atas atap sangkar lift (jalur Supply dan jalur Return).
+- Saat ini koil evaporator hanya mampu menurunkan suhu dari 29,5 °C menjadi 23,6 °C (Delta T 5,9 °C). Karena suhu hembusan masuk masih 23,6 °C, ketika bercampur dengan beban panas kabin dan buka-tutup pintu lift, suhu kabin tertahan di 29,3 °C.
+- Selain itu, keluhan "kadang dingin kadang tidak" dipicu oleh proteksi internal unit (Water Full Switch pada bak penampungan kondensat 50 L/hari atau Overload panas ruang hoistway) yang memutus kerja kompresor sementara sehingga unit hanya menghembuskan angin tanpa pendinginan.
+
+3. RENCANA TINDAK LANJUT ENGINEERING:
+- Melakukan pengecekan tekanan manifold R410A, vakum ulang, dan pengisian presisi sesuai standar pabrikan (0,36 kg / 360 gram).
+- Pembersihan koil kondensor, koil evaporator, bak penguapan air kondensat, dan verifikasi pelampung Water Full Switch.
+- Merapatkan sambungan isolasi flexible duct Supply & Return agar tidak terjadi kebocoran udara dingin maupun hisapan udara panas hoistway.
+- Target pasca-perbaikan: Suhu Supply turun ke 14,0 - 16,0 °C (Delta T >= 9 °C) dan suhu kabin stabil nyaman di 22,0 - 24,0 °C.</textarea>
+    </section>
+
+    <footer>
+      Simulasi Interaktif Engineering &amp; Building Automation &bull; <strong>Made by : WBS_Brains</strong>
+    </footer>
+  </main>
+
+  <script>
+    const canvas = document.getElementById('simCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let yaw = -0.58;
+    let pitch = 0.34;
+    let zoom = 1.0;
+    let xray = true;
+    let isDragging = false;
+    let lastX = 0, lastY = 0;
+
+    const scenarios = {
+      actual: {
+        supply: 23.6,
+        cabin: 29.3,
+        ret: 29.5,
+        delta: 5.9,
+        compOn: true,
+        waterAlarm: false,
+        supplyColor: '#38bdf8',
+        cabinColor: '#f59e0b',
+        retColor: '#ef4444',
+        bannerClass: 'status-banner',
+        title: 'DIAGNOSA KONDISI AKTUAL (ΔT = 5,9°C | KAPASITAS KURANG OPTIMAL):',
+        text: 'Udara balik dari kabin masuk ke inlet AC pada suhu <strong>29,5°C</strong> dan didinginkan evaporator menjadi <strong>23,6°C</strong> (ΔT = 5,9°C). Karena suhu supply masih 23,6°C (di bawah standar ideal 12–16°C), hembusan dingin kalah oleh beban panas kabin sehingga suhu ruang lift bertahan di <strong>29,3°C</strong>.'
+      },
+      trip: {
+        supply: 29.4,
+        cabin: 29.8,
+        ret: 30.0,
+        delta: 0.6,
+        compOn: false,
+        waterAlarm: true,
+        supplyColor: '#fb7185',
+        cabinColor: '#ef4444',
+        retColor: '#dc2626',
+        bannerClass: 'status-banner danger',
+        title: 'DIAGNOSA SAAT KOMPRESOR TRIP / CUT-OFF (ΔT = 0,6°C | KELUHAN PANAS):',
+        text: 'Kompresor terputus oleh proteksi <strong>Water Full Switch</strong> (bak kondensat 50 L/hari penuh) atau <strong>Overload panas hoistway</strong>. Unit hanya menghembuskan angin blower biasa (<strong>29,4°C</strong>) tanpa pendinginan sehingga suhu kabin naik ke <strong>29,8°C</strong>.'
+      },
+      normal: {
+        supply: 14.0,
+        cabin: 23.0,
+        ret: 23.5,
+        delta: 9.5,
+        compOn: true,
+        waterAlarm: false,
+        supplyColor: '#00e5ff',
+        cabinColor: '#10b981',
+        retColor: '#38bdf8',
+        bannerClass: 'status-banner normal',
+        title: 'TARGET KONDISI NORMAL IDEAL (ΔT = 9,5°C | KABIN SEJUK STABIL):',
+        text: 'Setelah pengisian presisi R410A (<strong>0,36 kg</strong>), pembersihan kondensor & bak kondensat, serta sealing flexible duct, udara supply keluar pada <strong>14,0°C</strong> (ΔT = 9,5°C) dan mampu menjaga suhu kabin nyaman di <strong>23,0°C</strong>.'
+      }
+    };
+
+    let currentKey = 'actual';
+
+    function setScenario(key) {
+      currentKey = key;
+      const sc = scenarios[key];
+
+      document.querySelectorAll('.sc-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('btn-' + key).classList.add('active');
+
+      document.getElementById('valSupply').textContent = sc.supply.toFixed(1).replace('.', ',') + '°C';
+      document.getElementById('valSupply').style.color = sc.supplyColor;
+      document.getElementById('valCabin').textContent = sc.cabin.toFixed(1).replace('.', ',') + '°C';
+      document.getElementById('valCabin').style.color = sc.cabinColor;
+      document.getElementById('valReturn').textContent = sc.ret.toFixed(1).replace('.', ',') + '°C';
+      document.getElementById('valReturn').style.color = sc.retColor;
+      document.getElementById('valDelta').textContent = sc.delta.toFixed(1).replace('.', ',') + '°C';
+
+      const banner = document.getElementById('statusBanner');
+      banner.className = sc.bannerClass;
+      document.getElementById('statusTitle').textContent = sc.title;
+      document.getElementById('statusText').innerHTML = sc.text;
+    }
+
+    function toggleXray() {
+      xray = !xray;
+      document.getElementById('btnXray').textContent = 'Mode X-Ray: ' + (xray ? 'ON' : 'OFF');
+    }
+
+    function resetCamera() {
+      yaw = -0.58;
+      pitch = 0.34;
+      zoom = 1.0;
+    }
+
+    function copyReport() {
+      const txt = document.getElementById('gmReportText');
+      txt.select();
+      txt.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(txt.value).then(() => {
+        alert('Teks laporan berhasil disalin! Siap ditempel ke WhatsApp atau Email GM.');
+      });
+    }
+
+    // INTERAKSI MOUSE & SENTUH
+    canvas.addEventListener('mousedown', e => {
+      isDragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+    window.addEventListener('mouseup', () => isDragging = false);
+    window.addEventListener('mousemove', e => {
+      if (!isDragging) return;
+      yaw += (e.clientX - lastX) * 0.008;
+      pitch = Math.max(-0.2, Math.min(1.1, pitch + (e.clientY - lastY) * 0.008));
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+
+    canvas.addEventListener('touchstart', e => {
+      if (e.touches.length === 1) {
+        isDragging = true;
+        lastX = e.touches[0].clientX;
+        lastY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+    window.addEventListener('touchend', () => isDragging = false);
+    window.addEventListener('touchmove', e => {
+      if (!isDragging || e.touches.length !== 1) return;
+      yaw += (e.touches[0].clientX - lastX) * 0.009;
+      pitch = Math.max(-0.2, Math.min(1.1, pitch + (e.touches[0].clientY - lastY) * 0.009));
+      lastX = e.touches[0].clientX;
+      lastY = e.touches[0].clientY;
+    }, { passive: true });
+
+    canvas.addEventListener('wheel', e => {
+      e.preventDefault();
+      zoom = Math.max(0.65, Math.min(1.65, zoom - e.deltaY * 0.0008));
+    }, { passive: false });
+
+    // PROYEKSI 3D KE 2D
+    function project(x, y, z, w, h) {
+      const cy = Math.cos(yaw), sy = Math.sin(yaw);
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+
+      const x1 = x * cy - z * sy;
+      const z1 = x * sy + z * cy;
+      const y2 = y * cp - z1 * sp;
+      const z2 = y * sp + z1 * cp;
+
+      const fov = 560 * zoom;
+      const scale = fov / (fov + z2 + 340);
+      return {
+        x: w * 0.5 + x1 * scale,
+        y: h * 0.54 - y2 * scale,
+        scale: scale
+      };
+    }
+
+    function drawBox(x, y, z, dx, dy, dz, stroke, fill, w, h) {
+      const hx = dx / 2, hy = dy / 2, hz = dz / 2;
+      const pts = [
+        project(x - hx, y - hy, z - hz, w, h),
+        project(x + hx, y - hy, z - hz, w, h),
+        project(x + hx, y + hy, z - hz, w, h),
+        project(x - hx, y + hy, z - hz, w, h),
+        project(x - hx, y - hy, z + hz, w, h),
+        project(x + hx, y - hy, z + hz, w, h),
+        project(x + hx, y + hy, z + hz, w, h),
+        project(x - hx, y + hy, z + hz, w, h)
+      ];
+
+      const faces = [
+        [0, 1, 2, 3], [4, 5, 6, 7],
+        [0, 1, 5, 4], [2, 3, 7, 6],
+        [1, 2, 6, 5], [0, 3, 7, 4]
+      ];
+
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 1.2;
+      ctx.fillStyle = fill;
+
+      faces.forEach(f => {
+        ctx.beginPath();
+        ctx.moveTo(pts[f[0]].x, pts[f[0]].y);
+        for (let i = 1; i < f.length; i++) ctx.lineTo(pts[f[i]].x, pts[f[i]].y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      });
+    }
+
+    function drawDuct(points, radius, color, w, h, time) {
+      for (let i = 0; i < points.length - 1; i++) {
+        const p1 = project(points[i].x, points[i].y, points[i].z, w, h);
+        const p2 = project(points[i + 1].x, points[i + 1].y, points[i + 1].z, w, h);
+
+        // Outer insulated flexible duct sleeve
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+        ctx.lineWidth = radius * p1.scale * 2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+
+        // Inner airflow core
+        ctx.strokeStyle = color;
+        ctx.lineWidth = radius * p1.scale * 0.7;
+        ctx.setLineDash([8, 8]);
+        ctx.lineDashOffset = -time * 45;
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+
+    function drawLabel(x, y, z, title, value, color, w, h) {
+      const p = project(x, y, z, w, h);
+      ctx.font = 'bold 11px Segoe UI, sans-serif';
+      const text = `${title}: ${value}`;
+      const tw = ctx.measureText(text).width + 16;
+
+      ctx.fillStyle = 'rgba(6, 16, 24, 0.88)';
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.roundRect(p.x - tw / 2, p.y - 13, tw, 24, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = color;
+      ctx.textAlign = 'center';
+      ctx.fillText(text, p.x, p.y + 3);
+    }
+
+    // PARTIKEL ALIRAN UDARA TERTUTUP
+    const particles = Array.from({ length: 42 }, (_, i) => ({
+      t: i / 42,
+      lane: (i % 3 - 1) * 14
+    }));
+
+    function getLoopPoint(t, lane) {
+      // Siklus tertutup:
+      // 0.00 - 0.22: Outlet AC -> Flexible Duct Supply -> Plafon Kabin
+      // 0.22 - 0.58: Sirkulasi turun & menyebar di dalam Kabin Lift
+      // 0.58 - 0.80: Grille Return Plafon -> Flexible Duct Return -> Inlet AC
+      // 0.80 - 1.00: Melewati Evaporator di dalam Unit AC MHI-09S
+      if (t < 0.22) {
+        const k = t / 0.22;
+        return {
+          x: -55 - k * 25,
+          y: 122 - k * 54,
+          z: lane * 0.5,
+          zone: 'supply'
+        };
+      } else if (t < 0.58) {
+        const k = (t - 0.22) / 0.36;
+        return {
+          x: -80 + k * 160,
+          y: 62 - Math.sin(k * Math.PI) * 115,
+          z: lane * 1.4,
+          zone: 'cabin'
+        };
+      } else if (t < 0.80) {
+        const k = (t - 0.58) / 0.22;
+        return {
+          x: 80 - k * 25,
+          y: 68 + k * 54,
+          z: lane * 0.5,
+          zone: 'return'
+        };
+      } else {
+        const k = (t - 0.80) / 0.20;
+        return {
+          x: 55 - k * 110,
+          y: 128,
+          z: lane * 0.4,
+          zone: 'evap'
+        };
+      }
+    }
+
+    let startTime = performance.now();
+
+    function render(now) {
+      const time = (now - startTime) * 0.001;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (canvas.width !== rect.width * dpr || canvas.height !== rect.height * dpr) {
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const w = rect.width;
+      const h = rect.height;
+      const sc = scenarios[currentKey];
+
+      ctx.clearRect(0, 0, w, h);
+
+      // 1. KABIN LIFT (CAR ENCLOSURE)
+      drawBox(0, -10, 0, 190, 155, 130, 'rgba(148, 163, 184, 0.38)', 'rgba(15, 35, 54, 0.24)', w, h);
+      // Lantai Kabin
+      drawBox(0, -86, 0, 192, 6, 132, 'rgba(16, 185, 129, 0.5)', 'rgba(16, 185, 129, 0.14)', w, h);
+      // Plafon Kabin (Car Top Deck)
+      drawBox(0, 68, 0, 196, 8, 136, 'rgba(148, 163, 184, 0.6)', 'rgba(30, 41, 59, 0.55)', w, h);
+
+      // Grille Plafon Supply (Kiri) & Return (Kanan)
+      drawBox(-80, 65, 0, 32, 4, 32, sc.supplyColor, 'rgba(56, 189, 248, 0.3)', w, h);
+      drawBox(80, 65, 0, 32, 4, 32, sc.retColor, 'rgba(239, 68, 68, 0.3)', w, h);
+
+      // 2. FLEXIBLE DUCT SUPPLY & RETURN
+      drawDuct(
+        [{ x: -55, y: 122, z: 0 }, { x: -80, y: 102, z: 0 }, { x: -80, y: 70, z: 0 }],
+        12, sc.supplyColor, w, h, time
+      );
+      drawDuct(
+        [{ x: 80, y: 70, z: 0 }, { x: 80, y: 102, z: 0 }, { x: 55, y: 122, z: 0 }],
+        12, sc.retColor, w, h, time
+      );
+
+      // 3. UNIT AC LIFT MHI-09S DI ATAP SANGKAR
+      drawBox(
+        0, 128, 0, 130, 46, 84,
+        'rgba(16, 185, 129, 0.75)',
+        xray ? 'rgba(12, 27, 41, 0.28)' : 'rgba(15, 35, 54, 0.92)',
+        w, h
+      );
+
+      // KOMPONEN INTERNAL (MODE X-RAY)
+      if (xray) {
+        // Koil Evaporator (Depan/Kiri)
+        drawBox(-28, 130, 0, 34, 28, 56, '#38bdf8', 'rgba(56, 189, 248, 0.22)', w, h);
+        // Kompresor COMP (R410A 0,36 kg)
+        const compCol = sc.compOn ? '#10b981' : '#ef4444';
+        drawBox(24, 130, -16, 24, 28, 24, compCol, sc.compOn ? 'rgba(16,185,129,0.35)' : 'rgba(239,68,68,0.4)', w, h);
+        // Drain Pan & Water Full Switch (Bawah unit)
+        const panCol = sc.waterAlarm ? '#ef4444' : '#64748b';
+        drawBox(0, 108, 0, 118, 6, 76, panCol, sc.waterAlarm ? 'rgba(239,68,68,0.45)' : 'rgba(56,189,248,0.18)', w, h);
+      }
+
+      // 4. ANIMASI PARTIKEL UDARA
+      particles.forEach(p => {
+        p.t = (p.t + 0.0042) % 1;
+        const pos = getLoopPoint(p.t, p.lane);
+        const pt = project(pos.x, pos.y, pos.z, w, h);
+
+        let col = sc.cabinColor;
+        if (pos.zone === 'supply') col = sc.supplyColor;
+        else if (pos.zone === 'return') col = sc.retColor;
+        else if (pos.zone === 'evap') col = '#a5f3fc';
+
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 3.3 * pt.scale, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 5. LABEL PENGUKURAN SUHU REAL-TIME
+      drawLabel(-98, 95, 22, 'SUPPLY AC', sc.supply.toFixed(1).replace('.', ',') + '°C', sc.supplyColor, w, h);
+      drawLabel(0, -15, 35, 'UDARA KABIN', sc.cabin.toFixed(1).replace('.', ',') + '°C', sc.cabinColor, w, h);
+      drawLabel(98, 95, 22, 'RETURN INLET', sc.ret.toFixed(1).replace('.', ',') + '°C', sc.retColor, w, h);
+      drawLabel(0, 165, 0, sc.compOn ? 'MHI-09S (COMP ON)' : 'MHI-09S (COMP TRIP)', 'ΔT ' + sc.delta.toFixed(1).replace('.', ',') + '°C', sc.compOn ? '#34d399' : '#ef4444', w, h);
+
+      requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
+  </script>
+</body>
+</html>
