@@ -33,7 +33,7 @@
       line-height: 1.55;
     }
 
-    /* NAVBAR PORTAL (SELARAS DENGAN WAHYU-BAMBANG-S.GITHUB.IO) */
+    /* NAVBAR PORTAL */
     header {
       position: sticky;
       top: 0;
@@ -556,7 +556,7 @@
           </button>
           <button class="sc-btn" id="btn-normal" onclick="setScenario('normal')">
             <span class="sc-label">3. Target Normal</span>
-            <span class="sc-desc">Supply 14,0&deg;C &bull; Kabin 23,0&deg;C</span>
+            <span class="sc-desc">Supply 19&ndash;20&deg;C &bull; Kabin 24&ndash;25&deg;C</span>
           </button>
         </div>
 
@@ -588,29 +588,29 @@
           <div class="kpi-card">
             <div class="kpi-name">Udara Supply AC</div>
             <div class="kpi-val" id="valSupply" style="color:#38bdf8;">23,6&deg;C</div>
-            <div class="kpi-sub" id="subSupply">Keluar Flexible Duct Supply</div>
+            <div class="kpi-sub" id="subSupply">Target Normal: 19&ndash;20&deg;C</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-name">Udara Kabin Lift</div>
             <div class="kpi-val" id="valCabin" style="color:#f59e0b;">29,3&deg;C</div>
-            <div class="kpi-sub">Standar Kenyamanan: 22&ndash;24&deg;C</div>
+            <div class="kpi-sub" id="subCabin">Target Kenyamanan: 24&ndash;25&deg;C</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-name">Udara Return (Inlet)</div>
             <div class="kpi-val" id="valReturn" style="color:#ef4444;">29,5&deg;C</div>
-            <div class="kpi-sub">Terhisap ke Inlet Unit AC</div>
+            <div class="kpi-sub" id="subReturn">Terhisap ke Inlet Unit AC</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-name">Selisih Suhu (&Delta;T Evap)</div>
             <div class="kpi-val" id="valDelta" style="color:#10b981;">5,9&deg;C</div>
-            <div class="kpi-sub" id="subDelta">Standar Normal: 8,0&ndash;12,0&deg;C</div>
+            <div class="kpi-sub" id="subDelta">Target Normal: 5,0&ndash;6,0&deg;C</div>
           </div>
         </div>
 
         <div class="status-banner" id="statusBanner">
           <strong id="statusTitle">DIAGNOSA KONDISI AKTUAL (&Delta;T = 5,9&deg;C):</strong>
           <p id="statusText" style="margin-top:4px; color:#e2e8f0;">
-            Udara balik dari kabin masuk ke inlet AC pada suhu <strong>29,5&deg;C</strong> dan didinginkan melalui koil evaporator menjadi <strong>23,6&deg;C</strong> (&Delta;T = 5,9&deg;C). Meskipun ada penurunan suhu, kapasitas pendinginan masih di bawah standar ideal (&Delta;T 8&ndash;12&deg;C) sehingga udara supply 23,6&deg;C langsung tercampur beban panas kabin dan suhu kabin bertahan di <strong>29,3&deg;C</strong>.
+            Udara balik dari kabin masuk ke inlet AC pada suhu <strong>29,5&deg;C</strong> dan didinginkan melalui koil evaporator menjadi <strong>23,6&deg;C</strong> (&Delta;T = 5,9&deg;C). Karena suhu supply masih 23,6&deg;C (belum mencapai target 19&ndash;20&deg;C), hembusan udara langsung tercampur beban panas kabin sehingga suhu ruang lift bertahan di <strong>29,3&deg;C</strong>.
           </p>
         </div>
 
@@ -643,21 +643,21 @@ Disusun oleh : Wahyu Bambang S. (Supervisor Engineering)
 Ditujukan ke : General Manager (GM)
 
 1. DATA PENGUKURAN AKTUAL DI LAPANGAN:
-- Suhu Udara Supply AC (Outlet Ducting) : 23,6 °C
-- Suhu Udara di Dalam Kabin Lift        : 29,3 °C
+- Suhu Udara Supply AC (Outlet Ducting) : 23,6 °C (Target Normal: 19 - 20 °C)
+- Suhu Udara di Dalam Kabin Lift        : 29,3 °C (Target Normal: 24 - 25 °C)
 - Suhu Udara Return (Inlet Unit AC)     : 29,5 °C
-- Selisih Pendinginan (Delta T Evap)    : 5,9 °C (Standar Normal: 8,0 - 12,0 °C)
+- Selisih Pendinginan (Delta T Evap)    : 5,9 °C
 
 2. PENJELASAN KONDISI & CARA KERJA SISTEM:
 - Unit AC Lift MHI-09S (kapasitas 2.600 W / R410A 0,36 kg) bekerja dengan sistem sirkulasi tertutup menggunakan dua jalur flexible duct di atas atap sangkar lift (jalur Supply dan jalur Return).
-- Saat ini koil evaporator hanya mampu menurunkan suhu dari 29,5 °C menjadi 23,6 °C (Delta T 5,9 °C). Karena suhu hembusan masuk masih 23,6 °C, ketika bercampur dengan beban panas kabin dan buka-tutup pintu lift, suhu kabin tertahan di 29,3 °C.
+- Saat ini koil evaporator hanya mampu menurunkan suhu dari 29,5 °C menjadi 23,6 °C. Karena suhu hembusan masuk masih 23,6 °C (di atas target 19 - 20 °C), ketika bercampur dengan beban panas kabin dan buka-tutup pintu lift, suhu kabin tertahan di 29,3 °C.
 - Selain itu, keluhan "kadang dingin kadang tidak" dipicu oleh proteksi internal unit (Water Full Switch pada bak penampungan kondensat 50 L/hari atau Overload panas ruang hoistway) yang memutus kerja kompresor sementara sehingga unit hanya menghembuskan angin tanpa pendinginan.
 
 3. RENCANA TINDAK LANJUT ENGINEERING:
 - Melakukan pengecekan tekanan manifold R410A, vakum ulang, dan pengisian presisi sesuai standar pabrikan (0,36 kg / 360 gram).
 - Pembersihan koil kondensor, koil evaporator, bak penguapan air kondensat, dan verifikasi pelampung Water Full Switch.
 - Merapatkan sambungan isolasi flexible duct Supply & Return agar tidak terjadi kebocoran udara dingin maupun hisapan udara panas hoistway.
-- Target pasca-perbaikan: Suhu Supply turun ke 14,0 - 16,0 °C (Delta T >= 9 °C) dan suhu kabin stabil nyaman di 22,0 - 24,0 °C.</textarea>
+- Target pasca-perbaikan: Suhu Supply turun ke 19,0 - 20,0 °C dan suhu kabin stabil nyaman di 24,0 - 25,0 °C.</textarea>
     </section>
 
     <footer>
@@ -678,10 +678,13 @@ Ditujukan ke : General Manager (GM)
 
     const scenarios = {
       actual: {
-        supply: 23.6,
-        cabin: 29.3,
-        ret: 29.5,
-        delta: 5.9,
+        supplyLabel: '23,6°C',
+        cabinLabel: '29,3°C',
+        retLabel: '29,5°C',
+        deltaLabel: '5,9°C',
+        subSupply: 'Target Normal: 19–20°C',
+        subCabin: 'Target Kenyamanan: 24–25°C',
+        subDelta: 'Inlet 29,5°C → Supply 23,6°C',
         compOn: true,
         waterAlarm: false,
         supplyColor: '#38bdf8',
@@ -689,13 +692,16 @@ Ditujukan ke : General Manager (GM)
         retColor: '#ef4444',
         bannerClass: 'status-banner',
         title: 'DIAGNOSA KONDISI AKTUAL (ΔT = 5,9°C | KAPASITAS KURANG OPTIMAL):',
-        text: 'Udara balik dari kabin masuk ke inlet AC pada suhu <strong>29,5°C</strong> dan didinginkan evaporator menjadi <strong>23,6°C</strong> (ΔT = 5,9°C). Karena suhu supply masih 23,6°C (di bawah standar ideal 12–16°C), hembusan dingin kalah oleh beban panas kabin sehingga suhu ruang lift bertahan di <strong>29,3°C</strong>.'
+        text: 'Udara balik dari kabin masuk ke inlet AC pada suhu <strong>29,5°C</strong> dan didinginkan evaporator menjadi <strong>23,6°C</strong> (ΔT = 5,9°C). Karena suhu supply masih 23,6°C (belum mencapai target <strong>19–20°C</strong>), hembusan dingin kalah oleh beban panas kabin sehingga suhu ruang lift bertahan di <strong>29,3°C</strong>.'
       },
       trip: {
-        supply: 29.4,
-        cabin: 29.8,
-        ret: 30.0,
-        delta: 0.6,
+        supplyLabel: '29,4°C',
+        cabinLabel: '29,8°C',
+        retLabel: '30,0°C',
+        deltaLabel: '0,6°C',
+        subSupply: 'Blower Only (Kompresor OFF)',
+        subCabin: 'Target Kenyamanan: 24–25°C',
+        subDelta: 'Tidak ada proses pendinginan',
         compOn: false,
         waterAlarm: true,
         supplyColor: '#fb7185',
@@ -706,18 +712,21 @@ Ditujukan ke : General Manager (GM)
         text: 'Kompresor terputus oleh proteksi <strong>Water Full Switch</strong> (bak kondensat 50 L/hari penuh) atau <strong>Overload panas hoistway</strong>. Unit hanya menghembuskan angin blower biasa (<strong>29,4°C</strong>) tanpa pendinginan sehingga suhu kabin naik ke <strong>29,8°C</strong>.'
       },
       normal: {
-        supply: 14.0,
-        cabin: 23.0,
-        ret: 23.5,
-        delta: 9.5,
+        supplyLabel: '19–20°C',
+        cabinLabel: '24–25°C',
+        retLabel: '25,0°C',
+        deltaLabel: '5,5°C',
+        subSupply: 'Titik tengah 19,5°C (Ideal)',
+        subCabin: 'Titik tengah 24,5°C (Sejuk)',
+        subDelta: 'Rentang ΔT: 5,0–6,0°C',
         compOn: true,
         waterAlarm: false,
         supplyColor: '#00e5ff',
         cabinColor: '#10b981',
         retColor: '#38bdf8',
         bannerClass: 'status-banner normal',
-        title: 'TARGET KONDISI NORMAL IDEAL (ΔT = 9,5°C | KABIN SEJUK STABIL):',
-        text: 'Setelah pengisian presisi R410A (<strong>0,36 kg</strong>), pembersihan kondensor & bak kondensat, serta sealing flexible duct, udara supply keluar pada <strong>14,0°C</strong> (ΔT = 9,5°C) dan mampu menjaga suhu kabin nyaman di <strong>23,0°C</strong>.'
+        title: 'TARGET KONDISI NORMAL OPERASIONAL (SUPPLY 19–20°C | KABIN 24–25°C):',
+        text: 'Setelah pengisian presisi R410A (<strong>0,36 kg</strong>), pembersihan kondensor & bak kondensat, serta sealing flexible duct, udara supply keluar stabil pada <strong>19–20°C</strong> dan menjaga suhu kabin lift nyaman di kisaran <strong>24–25°C</strong>.'
       }
     };
 
@@ -730,13 +739,19 @@ Ditujukan ke : General Manager (GM)
       document.querySelectorAll('.sc-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('btn-' + key).classList.add('active');
 
-      document.getElementById('valSupply').textContent = sc.supply.toFixed(1).replace('.', ',') + '°C';
+      document.getElementById('valSupply').textContent = sc.supplyLabel;
       document.getElementById('valSupply').style.color = sc.supplyColor;
-      document.getElementById('valCabin').textContent = sc.cabin.toFixed(1).replace('.', ',') + '°C';
+      document.getElementById('subSupply').textContent = sc.subSupply;
+
+      document.getElementById('valCabin').textContent = sc.cabinLabel;
       document.getElementById('valCabin').style.color = sc.cabinColor;
-      document.getElementById('valReturn').textContent = sc.ret.toFixed(1).replace('.', ',') + '°C';
+      document.getElementById('subCabin').textContent = sc.subCabin;
+
+      document.getElementById('valReturn').textContent = sc.retLabel;
       document.getElementById('valReturn').style.color = sc.retColor;
-      document.getElementById('valDelta').textContent = sc.delta.toFixed(1).replace('.', ',') + '°C';
+
+      document.getElementById('valDelta').textContent = sc.deltaLabel;
+      document.getElementById('subDelta').textContent = sc.subDelta;
 
       const banner = document.getElementById('statusBanner');
       banner.className = sc.bannerClass;
@@ -857,7 +872,6 @@ Ditujukan ke : General Manager (GM)
         const p1 = project(points[i].x, points[i].y, points[i].z, w, h);
         const p2 = project(points[i + 1].x, points[i + 1].y, points[i + 1].z, w, h);
 
-        // Outer insulated flexible duct sleeve
         ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
         ctx.lineWidth = radius * p1.scale * 2;
         ctx.lineCap = 'round';
@@ -866,7 +880,6 @@ Ditujukan ke : General Manager (GM)
         ctx.lineTo(p2.x, p2.y);
         ctx.stroke();
 
-        // Inner airflow core
         ctx.strokeStyle = color;
         ctx.lineWidth = radius * p1.scale * 0.7;
         ctx.setLineDash([8, 8]);
@@ -905,43 +918,18 @@ Ditujukan ke : General Manager (GM)
     }));
 
     function getLoopPoint(t, lane) {
-      // Siklus tertutup:
-      // 0.00 - 0.22: Outlet AC -> Flexible Duct Supply -> Plafon Kabin
-      // 0.22 - 0.58: Sirkulasi turun & menyebar di dalam Kabin Lift
-      // 0.58 - 0.80: Grille Return Plafon -> Flexible Duct Return -> Inlet AC
-      // 0.80 - 1.00: Melewati Evaporator di dalam Unit AC MHI-09S
       if (t < 0.22) {
         const k = t / 0.22;
-        return {
-          x: -55 - k * 25,
-          y: 122 - k * 54,
-          z: lane * 0.5,
-          zone: 'supply'
-        };
+        return { x: -55 - k * 25, y: 122 - k * 54, z: lane * 0.5, zone: 'supply' };
       } else if (t < 0.58) {
         const k = (t - 0.22) / 0.36;
-        return {
-          x: -80 + k * 160,
-          y: 62 - Math.sin(k * Math.PI) * 115,
-          z: lane * 1.4,
-          zone: 'cabin'
-        };
+        return { x: -80 + k * 160, y: 62 - Math.sin(k * Math.PI) * 115, z: lane * 1.4, zone: 'cabin' };
       } else if (t < 0.80) {
         const k = (t - 0.58) / 0.22;
-        return {
-          x: 80 - k * 25,
-          y: 68 + k * 54,
-          z: lane * 0.5,
-          zone: 'return'
-        };
+        return { x: 80 - k * 25, y: 68 + k * 54, z: lane * 0.5, zone: 'return' };
       } else {
         const k = (t - 0.80) / 0.20;
-        return {
-          x: 55 - k * 110,
-          y: 128,
-          z: lane * 0.4,
-          zone: 'evap'
-        };
+        return { x: 55 - k * 110, y: 128, z: lane * 0.4, zone: 'evap' };
       }
     }
 
@@ -963,14 +951,11 @@ Ditujukan ke : General Manager (GM)
 
       ctx.clearRect(0, 0, w, h);
 
-      // 1. KABIN LIFT (CAR ENCLOSURE)
+      // 1. KABIN LIFT
       drawBox(0, -10, 0, 190, 155, 130, 'rgba(148, 163, 184, 0.38)', 'rgba(15, 35, 54, 0.24)', w, h);
-      // Lantai Kabin
       drawBox(0, -86, 0, 192, 6, 132, 'rgba(16, 185, 129, 0.5)', 'rgba(16, 185, 129, 0.14)', w, h);
-      // Plafon Kabin (Car Top Deck)
       drawBox(0, 68, 0, 196, 8, 136, 'rgba(148, 163, 184, 0.6)', 'rgba(30, 41, 59, 0.55)', w, h);
 
-      // Grille Plafon Supply (Kiri) & Return (Kanan)
       drawBox(-80, 65, 0, 32, 4, 32, sc.supplyColor, 'rgba(56, 189, 248, 0.3)', w, h);
       drawBox(80, 65, 0, 32, 4, 32, sc.retColor, 'rgba(239, 68, 68, 0.3)', w, h);
 
@@ -984,7 +969,7 @@ Ditujukan ke : General Manager (GM)
         12, sc.retColor, w, h, time
       );
 
-      // 3. UNIT AC LIFT MHI-09S DI ATAP SANGKAR
+      // 3. UNIT AC LIFT MHI-09S
       drawBox(
         0, 128, 0, 130, 46, 84,
         'rgba(16, 185, 129, 0.75)',
@@ -992,14 +977,10 @@ Ditujukan ke : General Manager (GM)
         w, h
       );
 
-      // KOMPONEN INTERNAL (MODE X-RAY)
       if (xray) {
-        // Koil Evaporator (Depan/Kiri)
         drawBox(-28, 130, 0, 34, 28, 56, '#38bdf8', 'rgba(56, 189, 248, 0.22)', w, h);
-        // Kompresor COMP (R410A 0,36 kg)
         const compCol = sc.compOn ? '#10b981' : '#ef4444';
         drawBox(24, 130, -16, 24, 28, 24, compCol, sc.compOn ? 'rgba(16,185,129,0.35)' : 'rgba(239,68,68,0.4)', w, h);
-        // Drain Pan & Water Full Switch (Bawah unit)
         const panCol = sc.waterAlarm ? '#ef4444' : '#64748b';
         drawBox(0, 108, 0, 118, 6, 76, panCol, sc.waterAlarm ? 'rgba(239,68,68,0.45)' : 'rgba(56,189,248,0.18)', w, h);
       }
@@ -1021,11 +1002,11 @@ Ditujukan ke : General Manager (GM)
         ctx.fill();
       });
 
-      // 5. LABEL PENGUKURAN SUHU REAL-TIME
-      drawLabel(-98, 95, 22, 'SUPPLY AC', sc.supply.toFixed(1).replace('.', ',') + '°C', sc.supplyColor, w, h);
-      drawLabel(0, -15, 35, 'UDARA KABIN', sc.cabin.toFixed(1).replace('.', ',') + '°C', sc.cabinColor, w, h);
-      drawLabel(98, 95, 22, 'RETURN INLET', sc.ret.toFixed(1).replace('.', ',') + '°C', sc.retColor, w, h);
-      drawLabel(0, 165, 0, sc.compOn ? 'MHI-09S (COMP ON)' : 'MHI-09S (COMP TRIP)', 'ΔT ' + sc.delta.toFixed(1).replace('.', ',') + '°C', sc.compOn ? '#34d399' : '#ef4444', w, h);
+      // 5. LABEL PENGUKURAN SUHU
+      drawLabel(-98, 95, 22, 'SUPPLY AC', sc.supplyLabel, sc.supplyColor, w, h);
+      drawLabel(0, -15, 35, 'UDARA KABIN', sc.cabinLabel, sc.cabinColor, w, h);
+      drawLabel(98, 95, 22, 'RETURN INLET', sc.retLabel, sc.retColor, w, h);
+      drawLabel(0, 165, 0, sc.compOn ? 'MHI-09S (COMP ON)' : 'MHI-09S (COMP TRIP)', 'ΔT ' + sc.deltaLabel, sc.compOn ? '#34d399' : '#ef4444', w, h);
 
       requestAnimationFrame(render);
     }
